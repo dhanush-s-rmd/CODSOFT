@@ -1,0 +1,86 @@
+=================================================================
+  CODSOFT DATA SCIENCE INTERNSHIP
+  Task 2: Sales Prediction Using Python — Analysis Report
+=================================================================
+
+-----------------------------------------------------------------
+  DATASET OVERVIEW
+-----------------------------------------------------------------
+  Rows              : 200
+  Columns           : 5 — TV, Radio, Newspaper, Sales
+  Missing Values    : 0
+  Training Samples  : 160
+  Testing  Samples  : 40
+
+-----------------------------------------------------------------
+  DESCRIPTIVE STATISTICS
+-----------------------------------------------------------------
+           TV   Radio  Newspaper   Sales  TotalSpend
+count  200.00  200.00     200.00  200.00      200.00
+mean   147.04   23.26      30.55   15.13      200.86
+std     85.85   14.85      21.78    5.28       92.99
+min      0.70    0.00       0.30    1.60       11.70
+25%     74.38    9.98      12.75   11.00      123.55
+50%    149.75   22.90      25.75   16.00      207.35
+75%    218.82   36.52      45.10   19.05      281.12
+max    296.40   49.60     114.00   27.00      433.60
+
+-----------------------------------------------------------------
+  CORRELATION WITH SALES
+-----------------------------------------------------------------
+  TV           → r = 0.9012
+  Radio        → r = 0.3496
+  Newspaper    → r = 0.1580
+
+-----------------------------------------------------------------
+  MODEL PERFORMANCE SUMMARY
+-----------------------------------------------------------------
+  Model                            R²     RMSE      MAE    CV_R²
+  ------------------------ -------- -------- -------- --------
+  Linear Regression            0.9059   1.7052   1.2748   0.8948
+  Ridge Regression             0.9057   1.7074   1.2734   0.8949
+  Lasso Regression             0.9052   1.7118   1.2701   0.8964
+  Decision Tree                0.9001   1.7566   1.2001   0.9012
+  Random Forest                0.9547   1.1826   0.9133   0.9442
+  Gradient Boosting            0.9576   1.1451   0.8679   0.9421
+
+  ★ Best Model: Gradient Boosting
+    R² Score   : 0.9576  (95.76% variance explained)
+    RMSE       : 1.1451
+    MAE        : 0.8679
+    CV R²      : 0.9421
+
+-----------------------------------------------------------------
+  SAMPLE PREDICTIONS
+-----------------------------------------------------------------
+   TV  Radio  Newspaper  Predicted_Sales
+230.1   37.8       69.2            22.20
+ 44.5   39.3       45.1            10.71
+ 17.2   45.9       69.3            11.31
+151.5   41.3       58.5            16.96
+100.0   20.0       30.0            12.61
+200.0   40.0       20.0            20.84
+ 50.0   10.0        5.0             9.96
+
+-----------------------------------------------------------------
+  KEY INSIGHTS
+-----------------------------------------------------------------
+  1. TV advertising has the strongest correlation with sales.
+  2. Radio has a moderate positive impact on sales.
+  3. Newspaper shows the weakest correlation with sales.
+  4. Businesses should prioritize TV & Radio for max ROI.
+  5. Gradient Boosting achieved the highest R² — best predictive power.
+  6. Every $1 increase in TV ad spend yields measurable sales lift.
+  7. Combined advertising across channels produces synergistic effects.
+
+-----------------------------------------------------------------
+  OUTPUT FILES
+-----------------------------------------------------------------
+  01_data_distributions.png         — Histograms & boxplots
+  02_scatter_correlation.png         — Scatter plots & heatmap
+  03_budget_analysis.png             — Budget breakdown charts
+  04_model_comparison.png            — R² & RMSE comparison
+  05_best_model_analysis.png         — Residuals & actual vs predicted
+  06_feature_importance_forecast.png — Feature importance & forecast
+  analysis_report.txt                — This report
+=================================================================

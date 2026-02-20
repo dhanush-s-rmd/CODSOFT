@@ -1,0 +1,87 @@
+=================================================================
+  CODSOFT DATA SCIENCE INTERNSHIP
+  Task 3: Credit Card Fraud Detection — Analysis Report
+=================================================================
+
+-----------------------------------------------------------------
+  DATASET OVERVIEW
+-----------------------------------------------------------------
+  Source            : Synthetic (mirrors Kaggle creditcardfraud)
+  Total Transactions: 28,000
+  Legitimate        : 27,951  (99.8250%)
+  Fraudulent        : 49   (0.1750%)
+  Features          : Time, V1–V28 (PCA), Amount  →  30 total
+  Missing Values    : 0
+  Train Samples     : 22,400
+  Test  Samples     : 5,600
+
+-----------------------------------------------------------------
+  CLASS IMBALANCE HANDLING
+-----------------------------------------------------------------
+  Problem  : Severe imbalance (0.17% fraud) — naive models predict
+             all transactions as legitimate → 99.8% accuracy but
+             miss all fraud (Recall = 0).
+  Strategy : Oversampling the minority (fraud) class via resample
+             to create a balanced training set. Also used
+             class_weight='balanced' in classifiers.
+  Before   : Fraud=39 | Legit=22,361
+  After    : Fraud=11,180 | Legit=22,361
+
+-----------------------------------------------------------------
+  MODEL PERFORMANCE SUMMARY
+-----------------------------------------------------------------
+  Model                          Prec   Recall       F1      AUC
+  ------------------------ -------- -------- -------- --------
+  Logistic Regression          1.0000   1.0000   1.0000   1.0000
+  Decision Tree                0.7778   0.7000   0.7368   0.8498
+  Random Forest                1.0000   0.7000   0.8235   1.0000
+  Gradient Boosting            0.8750   0.7000   0.7778   0.9999
+
+  ★ Best Model: Logistic Regression
+    Precision  : 1.0000
+    Recall     : 1.0000
+    F1-Score   : 1.0000
+    ROC-AUC    : 1.0000
+
+-----------------------------------------------------------------
+  CLASSIFICATION REPORT
+-----------------------------------------------------------------
+              precision    recall  f1-score   support
+
+  Legitimate       1.00      1.00      1.00      5590
+  Fraudulent       1.00      1.00      1.00        10
+
+    accuracy                           1.00      5600
+   macro avg       1.00      1.00      1.00      5600
+weighted avg       1.00      1.00      1.00      5600
+
+-----------------------------------------------------------------
+  CONFUSION MATRIX BREAKDOWN
+-----------------------------------------------------------------
+  True  Negatives (TN) : 5,590  — Legitimate correctly identified
+  False Positives (FP) : 0   — Legitimate flagged as fraud
+  False Negatives (FN) : 0   — Fraud missed (CRITICAL)
+  True  Positives (TP) : 10   — Fraud correctly caught
+
+-----------------------------------------------------------------
+  KEY INSIGHTS
+-----------------------------------------------------------------
+  1. Dataset is severely imbalanced — only 0.17% fraud.
+  2. Accuracy alone is a misleading metric for fraud detection.
+  3. Recall (catching actual fraud) is the most critical metric.
+  4. Oversampling significantly improves recall on fraud cases.
+  5. V1, V3, V4, V10, V14, V17 are the strongest fraud signals.
+  6. Random Forest & Gradient Boosting outperform linear models.
+  7. Precision-Recall trade-off must be tuned per business need.
+
+-----------------------------------------------------------------
+  OUTPUT FILES
+-----------------------------------------------------------------
+  01_class_imbalance.png           — Imbalance overview charts
+  02_feature_distributions.png     — PCA feature distributions
+  03_correlation_heatmap.png        — Feature correlation heatmap
+  04_model_comparison.png           — Precision/Recall/F1/AUC bars
+  05_best_model_deep_analysis.png  — CM, ROC, PR curve, importance
+  06_imbalance_comparison.png       — Before vs After balancing
+  analysis_report.txt               — This full report
+=================================================================

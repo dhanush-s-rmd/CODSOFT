@@ -1,0 +1,70 @@
+=================================================================
+  CODSOFT DATA SCIENCE INTERNSHIP
+  Task 1: Titanic Survival Prediction — Analysis Report
+=================================================================
+
+Dataset Shape    : 891 rows × 12 columns
+Training Samples : 712
+Testing  Samples : 179
+Features Used    : Pclass, Sex, Age, SibSp, Parch, Fare, Embarked, FamilySize, IsAlone, Title, AgeBand
+
+-----------------------------------------------------------------
+  DATASET STATISTICS
+-----------------------------------------------------------------
+  Survival Rate   : 38.4%
+  Female Survival : 74.2%
+  Male Survival   : 18.9%
+  Class 1 Survival: 63.0%
+  Class 2 Survival: 47.3%
+  Class 3 Survival: 24.2%
+  Average Age     : 29.7 years
+  Average Fare    : £32.20
+
+-----------------------------------------------------------------
+  MODEL PERFORMANCE SUMMARY
+-----------------------------------------------------------------
+  Model                        Accuracy    ROC-AUC   CV Score
+  ------------------------ ---------- ---------- ----------
+  Logistic Regression            0.8045     0.8622     0.8002
+  Decision Tree                  0.7654     0.8101     0.8137
+  Random Forest                  0.8212     0.8524     0.8328
+  Gradient Boosting              0.8045     0.8144     0.8485
+  K-Nearest Neighbors            0.7989     0.8471     0.8227
+
+  ★ Best Model: Logistic Regression
+    Test Accuracy : 80.45%
+    ROC-AUC Score : 0.8622
+    CV Score      : 0.8002
+
+-----------------------------------------------------------------
+  CLASSIFICATION REPORT
+-----------------------------------------------------------------
+              precision    recall  f1-score   support
+
+Not Survived       0.82      0.88      0.85       110
+    Survived       0.78      0.68      0.73        69
+
+    accuracy                           0.80       179
+   macro avg       0.80      0.78      0.79       179
+weighted avg       0.80      0.80      0.80       179
+
+-----------------------------------------------------------------
+  KEY INSIGHTS
+-----------------------------------------------------------------
+  1. Gender is the strongest predictor — females survived at much higher rates.
+  2. Passenger class directly correlates with survival (1st > 2nd > 3rd).
+  3. Children had a higher survival probability compared to adults.
+  4. Passengers who paid higher fares (1st class) were more likely to survive.
+  5. Traveling alone slightly reduced survival chances.
+  6. Embarked port (Cherbourg) showed a higher survival rate.
+
+-----------------------------------------------------------------
+  OUTPUT FILES
+-----------------------------------------------------------------
+  01_survival_distribution.png  — Survival count & pie chart
+  02_feature_analysis.png       — Feature distributions & correlation
+  03_model_comparison.png       — All models side-by-side comparison
+  04_best_model_analysis.png    — Confusion matrix & ROC curves
+  05_feature_importance.png     — Feature importance ranking
+  analysis_report.txt           — This report
+=================================================================
